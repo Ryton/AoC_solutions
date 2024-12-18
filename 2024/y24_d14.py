@@ -100,21 +100,21 @@ def evalquadrant(robotdict, Q = 0, floorsize =currfloorsize):
         ymax = floorsize[1]//2
 
     
-    print("Quadrant",Q)
+    #print("Quadrant",Q)
 
-    print(f"centerline at {floorsize[0]//2} and { floorsize[1]//2}")
+    #print(f"centerline at {floorsize[0]//2} and { floorsize[1]//2}")
     count = 0
     for n in robotdict:
         pos = robotdict[n].pos
         
         #print("pos",pos)
         if (pos[0] == floorsize[0]//2) or (pos[1] == floorsize[1]//2):
-            print("on edge")
+            #print("on edge")
             continue
         if (pos[0] >= xmin) and (pos[0] <= xmax):
             if (pos[1] >= ymin) and (pos[1] <= ymax):
                 count += 1
-                print(f"{n} IN Q{Q},pos {pos}")
+                #print(f"{n} IN Q{Q},pos {pos}")
                                  
     return count
 
@@ -126,7 +126,7 @@ def calc_a(robotdict, t = 100):
         n_in_quadrant =  evalquadrant(robotdict, Q = quadrant, floorsize =currfloorsize)
         ninquad.append(n_in_quadrant )
         
-    print(ninquad)
+    #print(ninquad)
     return np.prod(ninquad ) # answer a 
 
 def calc_b(robotdict):
@@ -152,7 +152,7 @@ def calc_b(robotdict):
         if len(set(robotpos_))==len(robotpos_):
             foundtree = True
             
-            print(n)
+            #print(n)
             treeat.append(n)
             #plotrobots(n,floor,robotpos_)
             if len(treeat) >1:
@@ -161,7 +161,8 @@ def calc_b(robotdict):
             
         
         if n % int(nmax/1000) == 0:
-            print(f"{n} th thousand done")
+            #print(f"{n} th thousand done")
+            pass
         n += 1
         #print(n,end=";")
     return treeat # answer b            
@@ -174,7 +175,7 @@ if __name__ == "__main__":
     print(f"**** Day {day} *"+ "*"*14)
     # preprocessing
     data =  load_data(inputtype=inputtype) #"D","P"
-    print(data)
+    #print(data)
     #parsedinput = parse(data)
     
     # timed exeution
